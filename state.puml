@@ -1,0 +1,16 @@
+@startuml State Diagram
+
+title Diagrama de Estados
+'left to right direction
+
+[*] --> EstadoAberto
+EstadoAberto --> EstadoEmAtendimento : iniciarAtendimento
+EstadoEmAtendimento --> EstadoResolvido : resolver
+EstadoResolvido --> EstadoFechado : fechar
+EstadoFechado --> [*] : finalizar
+
+EstadoAguardando --> EstadoEmAtendimento : iniciarAtendimento
+EstadoEmAtendimento --> EstadoAguardando : aguardar
+EstadoResolvido --> EstadoAberto : reabrir
+
+@enduml
