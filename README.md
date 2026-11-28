@@ -24,7 +24,7 @@ Os testes ficam em `src/test/java/centralchamados/`, no mesmo pacote da classe t
 
 ## Implementação dos padrões
 
-[preencher em cada padrão implementado]
+- **Strategy** (`atendimento`): o padrão coloca cada algoritmo de uma família em uma classe própria, com a mesma interface, para que o algoritmo seja trocado sem alterar a classe que o usa. Neste projeto, `PrazoAtendimento` calcula o prazo do acordo de nível de serviço (SLA, do inglês *Service Level Agreement*) com uma estratégia `CalculoSla`, escolhida pela prioridade do chamado: `SlaBaixa` (72 horas), `SlaMedia` (24 horas), `SlaAlta` (8 horas) ou `SlaCritica` (4 horas).
 
 ## Regras de trabalho
 
