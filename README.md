@@ -24,7 +24,7 @@ Os testes ficam em `src/test/java/centralchamados/`, no mesmo pacote da classe t
 
 ## Implementação dos padrões
 
-[preencher em cada padrão implementado]
+- **Singleton** (`acesso`): o padrão garante que uma classe tenha uma única instância, com um ponto de acesso global a ela. Neste projeto, `Configuracao` guarda os dados que valem para o sistema inteiro (nome da empresa, e-mail remetente e horário de atendimento, das 8h às 18h por padrão). O construtor é privado, e todas as classes usam `Configuracao.getInstance()`.
 
 ## Regras de trabalho
 
