@@ -1,5 +1,6 @@
 package centralchamados.modelo;
 
+import centralchamados.ciclo.EstadoAberto;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,7 +15,7 @@ class ChamadoTest {
         assertEquals("", chamado.getTitulo());
         assertEquals(Prioridade.MEDIA, chamado.getPrioridade());
         assertNotNull(chamado.getDataAbertura());
-        assertNull(chamado.getEstado());
+        assertSame(EstadoAberto.getInstance(), chamado.getEstado());
     }
 
     @Test
