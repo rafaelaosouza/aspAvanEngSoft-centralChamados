@@ -1,5 +1,6 @@
 package centralchamados.modelo;
 
+import centralchamados.ciclo.EstadoAberto;
 import centralchamados.ciclo.EstadoChamado;
 
 import java.time.LocalDateTime;
@@ -15,12 +16,14 @@ public class Chamado {
     private Usuario atendente;
     private EstadoChamado estado;
     private LocalDateTime dataAbertura;
+    private TipoChamado tipo;
 
     public Chamado() {
         this.id = 0;
         this.titulo = "";
         this.prioridade = Prioridade.MEDIA;
         this.dataAbertura = LocalDateTime.now();
+        this.estado = EstadoAberto.getInstance();
     }
 
     public int getId() {
@@ -94,4 +97,13 @@ public class Chamado {
     public void setDataAbertura(LocalDateTime dataAbertura) {
         this.dataAbertura = dataAbertura;
     }
+
+    public TipoChamado getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(TipoChamado tipo) {
+        this.tipo = tipo;
+    }
+
 }

@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class EstadoChamadoTest {
 
     @Test
-    public void testIniciarAtendimento1() {
+    public void testIniciarAtendimentoValido1() {
         Chamado chamado = new Chamado();
         chamado.setEstado(EstadoAberto.getInstance());
 
@@ -16,7 +16,7 @@ public class EstadoChamadoTest {
     }
 
     @Test 
-    public void testIniciarAtendimento2() {
+    public void testIniciarAtendimentoInvalido() {
         Chamado chamado = new Chamado();
         chamado.setEstado(EstadoResolvido.getInstance());
 
@@ -25,7 +25,7 @@ public class EstadoChamadoTest {
     }
 
     @Test
-    public void testAguardar() {
+    public void testAguardarValido() {
         Chamado chamado = new Chamado();
         chamado.setEstado(EstadoEmAtendimento.getInstance());
 
@@ -34,7 +34,16 @@ public class EstadoChamadoTest {
     }
 
     @Test 
-    public void testIniciarAtendimento3() {
+    public void testAguardarInvalido() {
+        Chamado chamado = new Chamado();
+        chamado.setEstado(EstadoResolvido.getInstance());
+
+        assertFalse(chamado.getEstado().aguardar(chamado));
+        assertSame(EstadoResolvido.getInstance(), chamado.getEstado());
+    }
+
+    @Test 
+    public void testIniciarAtendimentoValido2() {
         Chamado chamado = new Chamado();
         chamado.setEstado(EstadoAguardando.getInstance());
 
@@ -43,7 +52,7 @@ public class EstadoChamadoTest {
     }
 
     @Test 
-    public void testResolver() {
+    public void testResolverValido() {
         Chamado chamado = new Chamado();
         chamado.setEstado(EstadoEmAtendimento.getInstance());
 
@@ -52,7 +61,17 @@ public class EstadoChamadoTest {
     }
 
     @Test
-    public void testReabrir() {
+    public void testResolverInvalido() {
+        Chamado chamado = new Chamado();
+        chamado.setEstado(EstadoAberto.getInstance());
+
+        assertFalse(chamado.getEstado().resolver(chamado));
+        assertSame(EstadoAberto.getInstance(), chamado.getEstado());
+    }
+
+
+    @Test
+    public void testReabrirValido() {
         Chamado chamado = new Chamado();
         chamado.setEstado(EstadoResolvido.getInstance());
 
@@ -60,13 +79,31 @@ public class EstadoChamadoTest {
         assertEquals(EstadoAberto.getInstance(), chamado.getEstado());
     }
 
+    @Test
+    public void testReabrirInvalido() {
+        Chamado chamado = new Chamado();
+        chamado.setEstado(EstadoFechado.getInstance());
+
+        assertFalse(chamado.getEstado().reabrir(chamado));
+        assertSame(EstadoFechado.getInstance(), chamado.getEstado());
+    }
+
     @Test 
-    public void testFechar() {
+    public void testFecharValido() {
         Chamado chamado = new Chamado();
         chamado.setEstado(EstadoResolvido.getInstance());
 
         assertTrue(chamado.getEstado().fechar(chamado));
         assertEquals(EstadoFechado.getInstance(), chamado.getEstado());
+    }
+
+    @Test 
+    public void testFecharInvalido() {
+        Chamado chamado = new Chamado();
+        chamado.setEstado(EstadoAberto.getInstance());
+
+        assertFalse(chamado.getEstado().fechar(chamado));
+        assertSame(EstadoAberto.getInstance(), chamado.getEstado());
     }
 
 }
