@@ -24,6 +24,7 @@ Os testes ficam em `src/test/java/centralchamados/`, no mesmo pacote da classe t
 
 ## Implementação dos padrões
 
+- **Strategy** (`atendimento`): o padrão coloca cada algoritmo de uma família em uma classe própria, com a mesma interface, para que o algoritmo seja trocado sem alterar a classe que o usa. Neste projeto, `PrazoAtendimento` calcula o prazo do acordo de nível de serviço (SLA, do inglês *Service Level Agreement*) com uma estratégia `CalculoSla`, escolhida pela prioridade do chamado: `SlaBaixa` (72 horas), `SlaMedia` (24 horas), `SlaAlta` (8 horas) ou `SlaCritica` (4 horas).
 - **Singleton** (`acesso`): o padrão garante que uma classe tenha uma única instância, com um ponto de acesso global a ela. Neste projeto, `Configuracao` guarda os dados que valem para o sistema inteiro (nome da empresa, e-mail remetente e horário de atendimento, das 8h às 18h por padrão). O construtor é privado, e todas as classes usam `Configuracao.getInstance()`.
 
 ## Regras de trabalho
