@@ -17,6 +17,7 @@ src/main/java/centralchamados/
 ├── atendimento/   
 ├── acesso/        
 ├── integracao/    
+├── acao/          ações reversíveis sobre chamados
 └── relatorio/   
 ```
 
@@ -30,6 +31,7 @@ Os testes ficam em `src/test/java/centralchamados/`, no mesmo pacote da classe t
 - **Builder** (`modelo`): o padrão separa a construção de um objeto com muitos atributos da sua representação, montando-o passo a passo. Neste projeto, `ChamadoBuilder` monta o `Chamado` com métodos encadeados (`setTitulo`, `setTipo`, `setSolicitante`...). O `build()` exige título e solicitante e, quando a prioridade não é informada, usa a prioridade padrão do tipo do chamado.
 - **Chain of Responsibility** (`atendimento`): o padrão passa uma solicitação por uma cadeia de objetos até que um deles a trate, sem que o remetente saiba qual. Neste projeto, `NivelAtendimento` forma a cadeia de escalonamento: `AtendimentoN1` trata as prioridades baixa e média, `AtendimentoN2` trata a alta e `AtendimentoEspecialista` trata a crítica. Quando nenhum nível trata o chamado, o retorno é "Sem atendimento disponível".
 - **Decorator** (`atendimento`): o padrão acrescenta comportamento a um objeto em tempo de execução, envolvendo-o em outro objeto com a mesma interface. Neste projeto, `SlaDecorator` envolve um `CalculoSla` do Strategy: `ClienteVipSla` reduz o prazo pela metade e `ForaDoHorarioSla` soma 12 horas. Os decoradores podem ser combinados, e a ordem muda o resultado (para a prioridade alta, VIP aplicado por último dá 10 horas; aplicado primeiro, 16 horas).
+- **Command** (`acao`): encapsula alterações em chamados como ações executáveis e reversíveis. `AtribuirAtendenteAcao` e `AlterarPrioridadeAcao` guardam o valor anterior, e `GerenciadorAcoes` permite desfazer as ações executadas em ordem inversa.
 
 ## Regras de trabalho
 
