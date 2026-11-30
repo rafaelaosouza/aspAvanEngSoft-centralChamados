@@ -1,6 +1,6 @@
 package centralchamados.modelo;
 
-public class Usuario {
+public class Usuario implements Cloneable {
 
     private String nome;
     private String email;
@@ -34,5 +34,10 @@ public class Usuario {
 
     public void setPerfil(Perfil perfil) {
         this.perfil = perfil;
+    }
+
+    @Override
+    public Usuario clone() throws CloneNotSupportedException {
+        return (Usuario) super.clone();
     }
 }
