@@ -4,8 +4,9 @@ import centralchamados.ciclo.EstadoAberto;
 import centralchamados.ciclo.EstadoChamado;
 
 import java.time.LocalDateTime;
+import java.util.Observable;
 
-public class Chamado {
+public class Chamado extends Observable{
 
     private int id;
     private String titulo;
@@ -88,6 +89,8 @@ public class Chamado {
 
     public void setEstado(EstadoChamado estado) {
         this.estado = estado;
+        setChanged();
+        notifyObservers();
     }
 
     public LocalDateTime getDataAbertura() {
