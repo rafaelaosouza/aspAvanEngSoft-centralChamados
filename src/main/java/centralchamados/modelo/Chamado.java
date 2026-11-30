@@ -6,7 +6,7 @@ import centralchamados.ciclo.EstadoChamado;
 import java.time.LocalDateTime;
 import java.util.Observable;
 
-public class Chamado extends Observable{
+public class Chamado extends Observable implements Cloneable {
 
     private int id;
     private String titulo;
@@ -107,6 +107,18 @@ public class Chamado extends Observable{
 
     public void setTipo(TipoChamado tipo) {
         this.tipo = tipo;
+    }
+
+    @Override
+    public Chamado clone() throws CloneNotSupportedException {
+        Chamado chamadoClone = (Chamado) super.clone();
+        if (chamadoClone.solicitante != null) {
+            chamadoClone.solicitante = chamadoClone.solicitante.clone();
+        }
+        if (chamadoClone.atendente != null) {
+            chamadoClone.atendente = chamadoClone.atendente.clone();
+        }
+        return chamadoClone;
     }
 
 }
