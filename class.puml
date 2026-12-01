@@ -2,7 +2,7 @@
 
 title Diagrama de Classes
 hide members
-'left to right direction
+left to right direction
 
 interface AcaoChamado
 class AtribuirAtendenteAcao implements AcaoChamado
@@ -101,6 +101,7 @@ CentralChamadosFacade ..> PrazoAtendimento
 CentralChamadosFacade ..> SolicitanteObserver
 CentralChamadosFacade ..> Notificacao
 CentralChamadosFacade ..> CanalEmail
+CentralChamadosFacade ..> Categoria
 
 EstadoChamado ..> Chamado
 

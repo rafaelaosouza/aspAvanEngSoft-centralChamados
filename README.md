@@ -40,6 +40,13 @@ Os testes ficam em `src/test/java/centralchamados/`, no mesmo pacote da classe t
 - **Iterator** (`atendimento`): permite percorrer os chamados da fila sem expor sua estrutura interna. `FilaAtendimento` implementa `Iterable<Chamado>`, e `PainelAtendimento` usa essa iteração para contar o total de chamados e os chamados de uma prioridade específica.
 - **Memento** (`modelo`): o padrão guarda estados anteriores de um objeto para que ele possa voltar a qualquer um deles sem expor sua estrutura interna. Neste projeto, `Chamado` registra cada estado do State em uma lista, começando pelo `EstadoAberto`. O método `restauraEstado(indice)` volta o chamado ao estado daquela posição e avisa os observadores, então o solicitante também é notificado da restauração. Um índice fora da lista gera "Índice inválido".
 
+## Diagramas
+### Classe
+![Diagrama de Classes](class-diagram.png)
+### Estados
+![Diagrama de Estados](state-diagram.png)
+
+
 ## Regras de trabalho
 
 1. Cada pessoa altera apenas os pacotes da sua área.
