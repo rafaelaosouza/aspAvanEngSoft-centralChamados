@@ -1,5 +1,7 @@
 package centralchamados.modelo;
 
+import centralchamados.relatorio.VisitorTipo;
+
 public class TipoRequisicao implements TipoChamado {
 
     @Override
@@ -10,6 +12,11 @@ public class TipoRequisicao implements TipoChamado {
     @Override
     public Prioridade getPrioridade() {
         return Prioridade.BAIXA;
+    }
+
+    @Override
+    public String aceitar(VisitorTipo visitor) {
+        return visitor.visitarRequisicao(this);
     }
 
 }
