@@ -4,6 +4,8 @@ import centralchamados.ciclo.EstadoAberto;
 import centralchamados.ciclo.EstadoChamado;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Observable;
 
 public class Chamado extends Observable implements Cloneable {
@@ -18,6 +20,7 @@ public class Chamado extends Observable implements Cloneable {
     private EstadoChamado estado;
     private LocalDateTime dataAbertura;
     private TipoChamado tipo;
+    private List<EstadoChamado> memento = new ArrayList<EstadoChamado>();
 
     public Chamado() {
         this.id = 0;
@@ -25,6 +28,7 @@ public class Chamado extends Observable implements Cloneable {
         this.prioridade = Prioridade.MEDIA;
         this.dataAbertura = LocalDateTime.now();
         this.estado = EstadoAberto.getInstance();
+        this.memento.add(this.estado);
     }
 
     public int getId() {
@@ -89,8 +93,22 @@ public class Chamado extends Observable implements Cloneable {
 
     public void setEstado(EstadoChamado estado) {
         this.estado = estado;
+        this.memento.add(this.estado);
         setChanged();
         notifyObservers();
+    }
+
+    public void restauraEstado(int indice) {
+        if (indice < 0 || indice > this.memento.size() - 1) {
+            throw new IllegalArgumentException("Índice inválido");
+        }
+        this.estado = this.memento.get(indice);
+        setChanged();
+        notifyObservers();
+    }
+
+    public List<EstadoChamado> getEstados() {
+        return this.memento;
     }
 
     public LocalDateTime getDataAbertura() {
@@ -112,6 +130,7 @@ public class Chamado extends Observable implements Cloneable {
     @Override
     public Chamado clone() throws CloneNotSupportedException {
         Chamado chamadoClone = (Chamado) super.clone();
+        chamadoClone.memento = new ArrayList<EstadoChamado>(this.memento);
         if (chamadoClone.solicitante != null) {
             chamadoClone.solicitante = chamadoClone.solicitante.clone();
         }

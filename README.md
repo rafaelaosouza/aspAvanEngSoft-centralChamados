@@ -38,6 +38,7 @@ Os testes ficam em `src/test/java/centralchamados/`, no mesmo pacote da classe t
 - **Bridge** (`integracao`): separa a mensagem de notificação do canal usado para enviá-la. `NotificacaoSimples` e `NotificacaoUrgente` trabalham com `CanalNotificacao`, que pode ser implementado por `CanalEmail` ou `CanalSms`.
 - **Facade** (`atendimento`): oferece uma interface simples para abrir chamados e coordenar criação, cálculo de SLA, escalonamento, inscrição do observador e notificação inicial por meio de `CentralChamadosFacade`.
 - **Iterator** (`atendimento`): permite percorrer os chamados da fila sem expor sua estrutura interna. `FilaAtendimento` implementa `Iterable<Chamado>`, e `PainelAtendimento` usa essa iteração para contar o total de chamados e os chamados de uma prioridade específica.
+- **Memento** (`modelo`): o padrão guarda estados anteriores de um objeto para que ele possa voltar a qualquer um deles sem expor sua estrutura interna. Neste projeto, `Chamado` registra cada estado do State em uma lista, começando pelo `EstadoAberto`. O método `restauraEstado(indice)` volta o chamado ao estado daquela posição e avisa os observadores, então o solicitante também é notificado da restauração. Um índice fora da lista gera "Índice inválido".
 
 ## Regras de trabalho
 
