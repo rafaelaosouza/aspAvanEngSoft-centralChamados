@@ -96,7 +96,6 @@ public class CentralChamadosFacade {
         return abrirChamado(titulo, tipo, prioridade, null, solicitante);
     }
 
-    @SuppressWarnings("deprecation")
     public Chamado abrirChamado(String titulo, String tipo, Prioridade prioridade, String categoria, Usuario solicitante) {
         // 1. Factory Method: instancia o tipo do chamado
         TipoChamado tipoChamado = TipoChamadoFactory.obter(tipo);

@@ -74,24 +74,24 @@ class RelatorioResumido extends RelatorioEncerramento
 
 GerenciadorAcoes o-- AcaoChamado
 AtribuirAtendenteAcao --> Chamado
-AtribuirAtendenteAcao --> Usuario : atendente
+AtribuirAtendenteAcao --> Usuario
 AlterarPrioridadeAcao --> Chamado
 AlterarPrioridadeAcao --> Prioridade
 
-OperacoesChamadoProxy --> OperacoesChamado : delega
+OperacoesChamadoProxy --> OperacoesChamado
 OperacoesChamado ..> Chamado
 OperacoesChamado ..> Usuario
 
-NivelAtendimento --> NivelAtendimento : proximo nivel
+NivelAtendimento --> NivelAtendimento
 NivelAtendimento ..> Prioridade
 NivelAtendimento ..> Chamado
 FilaAtendimento o-- Chamado
 PainelAtendimento ..> FilaAtendimento
 PainelAtendimento ..> Prioridade
-SlaDecorator --> CalculoSla : envolve
+SlaDecorator --> CalculoSla
 PrazoAtendimento --> CalculoSla
 CentralAtendimento --> Notificador
-CentralAtendimento o-- Setor : setores
+CentralAtendimento o-- Setor
 CentralChamadosFacade --> Notificador
 CentralChamadosFacade --> CanalNotificacao
 CentralChamadosFacade --> NivelAtendimento
@@ -110,7 +110,7 @@ CanalEmail --> Notificador
 Notificacao --> CanalNotificacao
 SolicitanteObserver --> Notificador
 
-Chamado --> Usuario : solicitante / atendente
+Chamado --> Usuario
 Chamado --> EstadoChamado
 Chamado --> TipoChamado
 Chamado --> Prioridade
@@ -120,9 +120,9 @@ TipoChamadoFactory ..> TipoChamado
 GrupoCategoria o-- Categoria
 Usuario --> Perfil
 
-SetorMelhorias --> Usuario : responsavel
-SetorOuvidoria --> Usuario : responsavel
-SetorSuporte --> Usuario : responsavel
+SetorMelhorias --> Usuario
+SetorOuvidoria --> Usuario
+SetorSuporte --> Usuario
 
 RelatorioEncerramento ..> Chamado
 RelatorioEncerramento ..> Configuracao
