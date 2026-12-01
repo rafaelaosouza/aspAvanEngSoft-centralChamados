@@ -1,0 +1,129 @@
+@startuml Diagrama de Classes
+
+title Diagrama de Classes
+hide members
+'left to right direction
+
+interface AcaoChamado
+class AtribuirAtendenteAcao implements AcaoChamado
+class AlterarPrioridadeAcao implements AcaoChamado
+class GerenciadorAcoes
+
+class Configuracao
+interface OperacoesChamado
+class OperacoesChamadoReal implements OperacoesChamado
+class OperacoesChamadoProxy implements OperacoesChamado
+
+abstract class NivelAtendimento
+class AtendimentoN1 extends NivelAtendimento
+class AtendimentoN2 extends NivelAtendimento
+class AtendimentoEspecialista extends NivelAtendimento
+class CentralAtendimento
+class CentralChamadosFacade
+class FilaAtendimento implements IterableChamado
+class PainelAtendimento
+class PrazoAtendimento
+interface CalculoSla
+abstract class SlaDecorator implements CalculoSla
+class SlaBaixa implements CalculoSla
+class SlaMedia implements CalculoSla
+class SlaAlta implements CalculoSla
+class SlaCritica implements CalculoSla
+class ClienteVipSla extends SlaDecorator
+class ForaDoHorarioSla extends SlaDecorator
+interface Setor
+class SetorMelhorias
+class SetorOuvidoria
+class SetorSuporte
+
+abstract class EstadoChamado
+class EstadoAberto extends EstadoChamado
+class EstadoEmAtendimento extends EstadoChamado
+class EstadoAguardando extends EstadoChamado
+class EstadoResolvido extends EstadoChamado
+class EstadoFechado extends EstadoChamado
+
+interface Notificador
+class NotificadorEmailAdapter implements Notificador
+class ServicoEmailExterno
+interface CanalNotificacao
+class CanalEmail implements CanalNotificacao
+class CanalSms implements CanalNotificacao
+abstract class Notificacao
+class NotificacaoSimples extends Notificacao
+class NotificacaoUrgente extends Notificacao
+class SolicitanteObserver implements Observer
+
+class Chamado extends Observable implements Cloneable
+class ChamadoBuilder
+interface TipoChamado
+class TipoChamadoFactory
+class TipoIncidente implements TipoChamado
+class TipoProblema implements TipoChamado
+class TipoRequisicao implements TipoChamado
+abstract class Categoria
+class GrupoCategoria extends Categoria
+class ItemCategoria extends Categoria
+class Usuario implements Cloneable
+enum Perfil
+enum Prioridade
+
+abstract class RelatorioEncerramento
+class RelatorioDetalhado extends RelatorioEncerramento
+class RelatorioResumido extends RelatorioEncerramento
+
+GerenciadorAcoes o-- AcaoChamado
+AtribuirAtendenteAcao --> Chamado
+AtribuirAtendenteAcao --> Usuario : atendente
+AlterarPrioridadeAcao --> Chamado
+AlterarPrioridadeAcao --> Prioridade
+
+OperacoesChamadoProxy --> OperacoesChamado : delega
+OperacoesChamado ..> Chamado
+OperacoesChamado ..> Usuario
+
+NivelAtendimento --> NivelAtendimento : proximo nivel
+NivelAtendimento ..> Prioridade
+NivelAtendimento ..> Chamado
+FilaAtendimento o-- Chamado
+PainelAtendimento ..> FilaAtendimento
+PainelAtendimento ..> Prioridade
+SlaDecorator --> CalculoSla : envolve
+PrazoAtendimento --> CalculoSla
+CentralAtendimento --> Notificador
+CentralAtendimento o-- Setor : setores
+CentralChamadosFacade --> Notificador
+CentralChamadosFacade --> CanalNotificacao
+CentralChamadosFacade --> NivelAtendimento
+CentralChamadosFacade ..> TipoChamadoFactory
+CentralChamadosFacade ..> ChamadoBuilder
+CentralChamadosFacade ..> PrazoAtendimento
+CentralChamadosFacade ..> SolicitanteObserver
+CentralChamadosFacade ..> Notificacao
+CentralChamadosFacade ..> CanalEmail
+
+EstadoChamado ..> Chamado
+
+NotificadorEmailAdapter --> ServicoEmailExterno
+CanalEmail --> Notificador
+Notificacao --> CanalNotificacao
+SolicitanteObserver --> Notificador
+
+Chamado --> Usuario : solicitante / atendente
+Chamado --> EstadoChamado
+Chamado --> TipoChamado
+Chamado --> Prioridade
+Observable o-- Observer
+ChamadoBuilder --> Chamado
+TipoChamadoFactory ..> TipoChamado
+GrupoCategoria o-- Categoria
+Usuario --> Perfil
+
+SetorMelhorias --> Usuario : responsavel
+SetorOuvidoria --> Usuario : responsavel
+SetorSuporte --> Usuario : responsavel
+
+RelatorioEncerramento ..> Chamado
+RelatorioEncerramento ..> Configuracao
+
+@enduml
