@@ -158,4 +158,50 @@ class CentralChamadosFacadeTest {
                 () -> facade.abrirChamado("Erro genérico", "TipoInexistente", Prioridade.MEDIA, solicitante)
         );
     }
+
+    @Test
+    void deveExporEstruturaDaArvoreDeCategorias() {
+        CentralChamadosFacade facade = new CentralChamadosFacade();
+        String estrutura = facade.getEstruturaCategorias();
+
+        assertTrue(estrutura.contains("Infraestrutura"));
+        assertTrue(estrutura.contains("Rede"));
+        assertTrue(estrutura.contains("Impressora"));
+        assertTrue(estrutura.contains("Sistemas"));
+        assertTrue(estrutura.contains("ERP"));
+    }
+
+    @Test
+    void deveAbrirChamadoComCategoriaValidaDaArvore() {
+        CentralChamadosFacade facade = new CentralChamadosFacade();
+        Usuario solicitante = new Usuario("Darlan Silva", "darlan@empresa.com", Perfil.ADMINISTRADOR);
+
+        Chamado chamado = facade.abrirChamado(
+                "Sem acesso ao Wi-Fi",
+                "Incidente",
+                Prioridade.MEDIA,
+                "Rede",
+                solicitante
+        );
+
+        assertEquals("Rede", chamado.getCategoria());
+    }
+
+    @Test
+    void deveLancarExcecaoQuandoCategoriaNaoExistirNaArvoreOuForEmBranco() {
+        CentralChamadosFacade facade = new CentralChamadosFacade();
+        Usuario solicitante = new Usuario("Darlan Silva", "darlan@empresa.com", Perfil.ADMINISTRADOR);
+
+        IllegalArgumentException exInexistente = assertThrows(
+                IllegalArgumentException.class,
+                () -> facade.abrirChamado("Erro financeiro", "Problema", Prioridade.ALTA, "Financeiro", solicitante)
+        );
+        assertEquals("Categoria inválida: Financeiro", exInexistente.getMessage());
+
+        IllegalArgumentException exEmBranco = assertThrows(
+                IllegalArgumentException.class,
+                () -> facade.abrirChamado("Erro financeiro", "Problema", Prioridade.ALTA, "   ", solicitante)
+        );
+        assertEquals("Categoria inválida:    ", exEmBranco.getMessage());
+    }
 }
